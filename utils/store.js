@@ -1,7 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 
-const USERS_FILE = path.join(__dirname, '..', 'database', 'users.json')
+const USERS_FILE = path.join(__dirname,'..' , 'database', 'users.json')
 const WEATHER_FILE = path.join(__dirname, '..', 'database', 'weather.json')
 
 let users = []
@@ -11,11 +11,11 @@ loadUsers()
 
 function loadUsers() {
     if (fs.existsSync(USERS_FILE)) {
-        const raw = fs.readFileSync(USERS_FILE)
+        const raw = fs.readFileSync(USERS_FILE);
         try {
             users = JSON.parse(raw)
-        } catch (error) {
-            console.log("Hiba az adatok beolvasása során!", error)
+        } catch (err) {
+            console.log("Hiba az adatok beolvasása során!", err)
             users = []
         }
     } else {
@@ -29,7 +29,7 @@ function saveUsers(users) {
 
 function initStore() {
     loadUsers()
-    //loadweather
+    //loadweather() egyszer csak
 }
 
 function getNextID() {
@@ -39,9 +39,9 @@ function getNextID() {
     }
 
     let maxindex = 0
-    for (let i = 0; i < users.length; i++) {
+    for (let i = 1; i < users.length; i++) {
         if (users[i].id > users[maxindex].id) {
-            maxindex = 1
+            maxindex = i
         }
     }
     return users[maxindex].id + 1

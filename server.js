@@ -1,8 +1,5 @@
-// server.js kód jön ide
-// route, middleware, listen
-
 const express = require('express')
-const cors = require('cors')
+var cors = require('cors')
 
 const { initStore } = require('./utils/store')
 
@@ -20,8 +17,10 @@ initStore()
 app.use('/users', userRoutes)
 app.use('/weather', weatherRoutes)
 
+app.get('/', (req, res) => {
+    res.send({ msg: 'Időjárás backend' })
+})
+
 app.listen(3000, () => {
     console.log('Szerver fut itt: http://localhost:3000')
 })
-
-//  MIERT APP CRASHED???????????????????????????????????????????
