@@ -58,4 +58,23 @@ function IsEmailExists(email) {
     return exists
 }
 
-module.exports = {initStore, saveUsers, getNextID, IsEmailExists, users, weather}
+function saveWeather(weather) {
+    fs.writeFileSync(WEATHER_FILE, JSON.stringify(weather))
+}
+
+function getNextWeatherID() {
+    let nextID = 1
+    if (weather.length == 0) {
+        return nextID
+    }
+
+    let maxindex = 0
+    for (let i = 0; i < weather.length; i++) {
+        if (weather[i].id > weather[maxindex].id) {
+            maxindex = 1
+        }
+    }
+    return weather[maxindex].id + 1
+}
+
+module.exports = {initStore, saveUsers, getNextID, IsEmailExists, saveWeather, getNextWeatherID, users, weather}
