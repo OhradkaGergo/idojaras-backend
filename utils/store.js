@@ -29,7 +29,7 @@ function saveUsers(users) {
 
 function initStore() {
     loadUsers()
-    //loadweather() egyszer csak
+    loadWeather()
 }
 
 function getNextID() {
@@ -58,23 +58,37 @@ function IsEmailExists(email) {
     return exists
 }
 
+function loadWeather() {
+    if (fs.existsSync(WEATHER_FILE)) {
+        const raw = fs.readFileSync(WEATHER_FILE);
+        try {
+            weather = JSON.parse(raw);
+        } catch (err) {
+            console.log("Hiba az időjárás adatok beolvasása során!", err);
+            weather = [];
+        }
+    } else {
+        saveWeather(weather);
+    }
+}
+
 function saveWeather(weather) {
-    fs.writeFileSync(WEATHER_FILE, JSON.stringify(weather))
+    fs.writeFileSync(WEATHER_FILE, JSON.stringify(weather));
 }
 
 function getNextWeatherID() {
-    let nextID = 1
-    if (weather.length == 0) {
-        return nextID
+    let nextID = 1;
+    if (weather.length === 0) {
+        return nextID;
     }
 
-    let maxindex = 0
-    for (let i = 0; i < weather.length; i++) {
+    let maxindex = 0;
+    for (let i = 1; i < weather.length; i++) {
         if (weather[i].id > weather[maxindex].id) {
-            maxindex = 1
+            maxindex = i;
         }
     }
-    return weather[maxindex].id + 1
+    return weather[maxindex].id + 1;
 }
 
 module.exports = {initStore, saveUsers, getNextID, IsEmailExists, saveWeather, getNextWeatherID, users, weather}
