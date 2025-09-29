@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 
-const { weather, users, getNextWeatherID, saveWeather } = require('../utils/store');
+const { weather, users, getNextWeatherID, saveWeather } = require('../utils/store')
 
 router.get('/', (req, res) => {
     res.send(weather)
@@ -9,14 +9,14 @@ router.get('/', (req, res) => {
 
 router.get('/user/:uid', (req, res) => {
     let userId = req.params.uid
-    let idx = users.findIndex(user => user.id == userId)
+    let idx = weather.findIndex(day => day.userId == userId)
 
     if (idx == -1) {
         res.status(400).send({msg:"Nincs ilyen azonosítójú felhasználó!"})
         return
     }
 
-    res.send(weather.filter(weatherSingle => weatherSingle.uId == userId))
+    res.send(weather.filter(weatherSingle => weatherSingle.userId == userId))
 })
 
 router.get('/:id', (req, res) => {

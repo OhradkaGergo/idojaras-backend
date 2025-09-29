@@ -1,1 +1,26 @@
-[{"uId":3,"date":"2025-09-30","minTemp":"3","maxTemp":"19","weatherType":"kod","id":7}]
+[
+    {
+        "userId": 3,
+        "date": "2025-11-13",
+        "minTemp": "6",
+        "maxTemp": "29",
+        "weatherType": "Napsütés",
+        "id": 1
+    },
+    {
+        "userId": 3,
+        "date": "2025-10-18",
+        "minTemp": "7",
+        "maxTemp": "22",
+        "weatherType": "Napsütés",
+        "id": 3
+    },
+    {
+        "userId": 3,
+        "date": "2025-11-08",
+        "minTemp": "-5",
+        "maxTemp": "18",
+        "weatherType": "Felhőzet",
+        "id": 4
+    }
+]

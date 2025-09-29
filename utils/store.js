@@ -7,15 +7,15 @@ const WEATHER_FILE = path.join(__dirname, '..', 'database', 'weather.json')
 let users = []
 let weather = []
 
-loadUsers()
+initStore()
 
 function loadUsers() {
     if (fs.existsSync(USERS_FILE)) {
         const raw = fs.readFileSync(USERS_FILE);
         try {
             users = JSON.parse(raw)
-        } catch (err) {
-            console.log("Hiba az adatok beolvasása során!", err)
+        } catch (error) {
+            console.log("Hiba az adatok beolvasása során!", error)
             users = []
         }
     } else {
@@ -44,6 +44,7 @@ function getNextID() {
             maxindex = i
         }
     }
+    
     return users[maxindex].id + 1
 }
 
@@ -55,6 +56,7 @@ function IsEmailExists(email) {
             return
         }
     })
+
     return exists
 }
 
@@ -63,8 +65,8 @@ function loadWeather() {
         const raw = fs.readFileSync(WEATHER_FILE);
         try {
             weather = JSON.parse(raw);
-        } catch (err) {
-            console.log("Hiba az időjárás adatok beolvasása során!", err);
+        } catch (error) {
+            console.log("Hiba az időjárás adatok beolvasása során!", error);
             weather = [];
         }
     } else {
@@ -74,6 +76,7 @@ function loadWeather() {
 
 function saveWeather(weather) {
     fs.writeFileSync(WEATHER_FILE, JSON.stringify(weather));
+    weather = [...weather, weather]
 }
 
 function getNextWeatherID() {

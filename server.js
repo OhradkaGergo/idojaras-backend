@@ -1,7 +1,7 @@
 const express = require('express')
 var cors = require('cors')
 
-const { initStore } = require('./utils/store')
+
 
 const userRoutes = require('./modules/users')
 const weatherRoutes = require('./modules/weather')
@@ -12,7 +12,6 @@ app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
 
-initStore()
 
 app.use('/users', userRoutes)
 app.use('/weather', weatherRoutes)
