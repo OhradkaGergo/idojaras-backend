@@ -1,26 +1,42 @@
 [
     {
         "userId": 3,
-        "date": "2025-11-13",
-        "minTemp": "6",
-        "maxTemp": "29",
-        "weatherType": "Napsütés",
-        "id": 1
+        "date": "2025-10-02",
+        "minTemp": "2",
+        "maxTemp": "16",
+        "weatherType": "Felhőzet",
+        "id": 5
+    },
+    {
+        "userId": 3,
+        "date": "2025-10-03",
+        "minTemp": "-2",
+        "maxTemp": "14",
+        "weatherType": "Szél",
+        "id": 6
     },
     {
         "userId": 3,
         "date": "2025-10-18",
-        "minTemp": "7",
-        "maxTemp": "22",
+        "minTemp": "3",
+        "maxTemp": "29",
         "weatherType": "Napsütés",
-        "id": 3
+        "id": 7
     },
     {
         "userId": 3,
-        "date": "2025-11-08",
-        "minTemp": "-5",
-        "maxTemp": "18",
-        "weatherType": "Felhőzet",
-        "id": 4
+        "date": "2025-10-04",
+        "minTemp": "-1",
+        "maxTemp": "9",
+        "weatherType": "Zivatar",
+        "id": 8
+    },
+    {
+        "userId": 3,
+        "date": "2025-10-05",
+        "minTemp": "4",
+        "maxTemp": "19",
+        "weatherType": "Eső",
+        "id": 9
     }
 ]
